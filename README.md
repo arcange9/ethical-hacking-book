@@ -38,7 +38,7 @@ Open in Microsoft Word or any compatible word processor. Right-click the Table o
 | 17 | Blue Team Operations | 32: SIEM, Logs & Incident Response |
 | 18 | Advanced Security | 33: Zero Trust, Cloud & DevSecOps |
 
-Plus 6 appendices: Lab Setup Guide, Troubleshooting, End-of-Book Projects, Glossary, Roadmap, References.
+Plus 7 appendices: Lab Setup Guide, Troubleshooting, End-of-Book Projects, Glossary, Roadmap, References, and the **Ethical Hacking Tools Reference** — 100+ tools with comparison tables, licenses, difficulty ratings, and a learning roadmap.
 
 ---
 
@@ -64,6 +64,8 @@ All practical exercises are designed for **isolated, learner-owned laboratory en
 ## Tools Used
 
 Kali Linux, VirtualBox, Nmap, Wireshark, Burp Suite, Metasploit, Hashcat, John the Ripper — all free and open-source.
+
+See **[Appendix G — Ethical Hacking Tools Reference](appendix-g-tools-reference.md)** for the complete catalog of 100+ tools: what each one does, its license, difficulty level, which book level teaches it, and a free starter stack that costs nothing.
 
 ## License
 

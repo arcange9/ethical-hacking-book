@@ -167,6 +167,7 @@ async function main() {
         'appendix-d-glossary.md',
         'appendix-e-roadmap.md',
         'appendix-f-references.md',
+        'appendix-g-tools-reference.md',
     ];
 
     for (const file of allFiles) {
