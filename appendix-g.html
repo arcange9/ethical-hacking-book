@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 16mm 14mm 16mm 14mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color:#64748b; } }
+* { box-sizing: border-box; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 8.6pt; color: #1e293b; line-height: 1.45; }
+h1 { font-size: 21pt; color: #0b2545; border-bottom: 3px solid #0f766e; padding-bottom: 5px; margin: 0 0 8px 0; }
+h2 { font-size: 12.5pt; color: #0b2545; margin: 16px 0 6px 0; border-left: 4px solid #0f766e; padding-left: 8px; page-break-after: avoid; }
+h3 { font-size: 10pt; color: #0f766e; margin: 10px 0 4px 0; page-break-after: avoid; }
+p { margin: 4px 0; }
+em { color: #64748b; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px 0; font-size: 7.6pt; page-break-inside: auto; }
+th { background: #0b2545; color: #fff; text-align: left; padding: 3.5px 5px; font-size: 7.4pt; }
+td { border: 1px solid #cbd5e1; padding: 3px 5px; vertical-align: top; }
+tr:nth-child(even) td { background: #f1f5f9; }
+tr { page-break-inside: avoid; }
+pre { background: #0b2545; color: #e2e8f0; padding: 8px 10px; border-radius: 4px; font-size: 6.9pt; line-height: 1.3; white-space: pre; overflow: hidden; page-break-inside: avoid; }
+code { font-family: 'DejaVu Sans Mono', monospace; }
+blockquote { background: #fef3c7; border-left: 4px solid #d97706; margin: 8px 0; padding: 6px 10px; font-size: 8.2pt; }
+blockquote p { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #cbd5e1; margin: 12px 0; }
+</style></head><body>
+<h1 id="appendix-g-ethical-hacking-tools-reference">Appendix G — ETHICAL HACKING TOOLS REFERENCE</h1>
+<p><em>Designed by Mukamyi Izere Arcange</em></p>
+<hr />
+<h2 id="how-to-use-this-appendix">How to Use This Appendix</h2>
+<p>This appendix is a complete, deduplicated reference for the 100+ tools most commonly used in ethical hacking and security testing. Every tool is mapped to:</p>
+<ul>
+<li><strong>Category</strong> — the phase of an engagement where it belongs</li>
+<li><strong>License</strong> — Open Source, Free, Freemium, or Commercial</li>
+<li><strong>Difficulty</strong> — Beginner, Intermediate, or Advanced</li>
+<li><strong>Book Level</strong> — where the related concepts are taught in this book</li>
+</ul>
+<blockquote>
+<p><strong>ETHICS:</strong> Every tool in this appendix is listed for education and authorized security testing. Use them only on systems you own or have explicit written permission to test. Running these tools against systems without authorization is illegal in most countries, including Rwanda under the Law on Cybersecurity (Law No. 60/2018).</p>
+<p><strong>IMPORTANT:</strong> "Commercial" tools often have free community editions (Burp Suite, Nessus, IDA). You do not need to buy anything to complete this book — see the Free Starter Stack at the end.</p>
+</blockquote>
+<hr />
+<h2 id="part-1-learning-roadmap-which-tools-in-which-order">Part 1 — Learning Roadmap: Which Tools, In Which Order</h2>
+<p>Do not try to learn 100 tools at once. Learn them in the same order as the book's levels. Each stage builds on the previous one.</p>
+<pre><code>┌──────────────────────────────────────────────────────────┐
+│              TOOL LEARNING ROADMAP                        │
+├──────────────────────────────────────────────────────────┤
+│                                                            │
+│  STAGE 1 — Foundations (Levels 0–2)                        │
+│  Kali Linux · Parrot OS · VirtualBox · Netcat · tcpdump    │
+│  Wireshark · WHOIS                                         │
+│       ↓                                                    │
+│  STAGE 2 — Automation (Level 3)                            │
+│  Python · Scapy                                            │
+│       ↓                                                    │
+│  STAGE 3 — Reconnaissance (Level 6)                        │
+│  Shodan · theHarvester · Amass · Subfinder · httpx · dnsx  │
+│  naabu · EyeWitness · Maltego · Recon-ng · SpiderFoot      │
+│  Sherlock · Holehe · GHunt · PhoneInfoga                   │
+│       ↓                                                    │
+│  STAGE 4 — Scanning &amp; Enumeration (Level 7)                │
+│  Nmap · Masscan · RustScan · enum4linux · SNMPwalk         │
+│  OpenVAS · Nessus                                          │
+│       ↓                                                    │
+│  STAGE 5 — Web Security (Levels 8–9)                       │
+│  Burp Suite · OWASP ZAP · Nikto · Gobuster · ffuf          │
+│  Dirsearch · Nuclei · WPScan · XSStrike · Arjun            │
+│       ↓                                                    │
+│  STAGE 6 — Exploitation (Level 10)                         │
+│  Metasploit · Searchsploit · SQLmap · Commix · BeEF        │
+│  RouterSploit · Evil-WinRM                                 │
+│       ↓                                                    │
+│  STAGE 7 — Privilege Escalation (Level 11)                 │
+│  LinPEAS · WinPEAS · Linux-Exploit-Suggester · PowerUp     │
+│       ↓                                                    │
+│  STAGE 8 — Credentials &amp; Wireless (Levels 4, 12)           │
+│  Hashcat · John the Ripper · Hydra · Medusa · CeWL         │
+│  Crunch · Aircrack-ng · Kismet · Wifite · Bettercap        │
+│       ↓                                                    │
+│  STAGE 9 — Social Engineering (Level 13)                   │
+│  SET · Gophish · King Phisher                              │
+│       ↓                                                    │
+│  STAGE 10 — Reverse Engineering (Levels 14–15)             │
+│  Ghidra · x64dbg · Radare2 · Cutter · IDA Free             │
+│       ↓                                                    │
+│  STAGE 11 — Active Directory (Level 16)                    │
+│  BloodHound · SharpHound · NetExec · Impacket · Certipy    │
+│  Rubeus · Mimikatz · Responder · Kerbrute                  │
+│       ↓                                                    │
+│  STAGE 12 — Cloud &amp; DevSecOps (Level 18)                   │
+│  ScoutSuite · Prowler · Pacu · Trivy · Checkov · Dockle    │
+│  kube-bench · kube-hunter · Docker Bench                   │
+│       ↓                                                    │
+│  STAGE 13 — Reporting &amp; Practice (all levels)              │
+│  CherryTree · Obsidian · Dradis · Ghostwriter · Serpico    │
+│  TryHackMe · Hack The Box · PortSwigger Academy · VulnHub  │
+│                                                            │
+└──────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="suggested-pacing">Suggested Pacing</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Tools to master</th>
+<th>Realistic time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Kali, VirtualBox, Netcat, Wireshark, tcpdump</td>
+<td>2–3 weeks</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Python, Scapy</td>
+<td>3–4 weeks</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Shodan, theHarvester, Subfinder, httpx</td>
+<td>2–3 weeks</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Nmap, RustScan, enum4linux, OpenVAS</td>
+<td>3–4 weeks</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Burp Suite, ZAP, ffuf, Gobuster, Nuclei</td>
+<td>4–6 weeks</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Metasploit, SQLmap, Searchsploit</td>
+<td>4 weeks</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LinPEAS, WinPEAS, PowerUp</td>
+<td>2–3 weeks</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Hashcat, John, Hydra, Aircrack-ng</td>
+<td>3–4 weeks</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SET, Gophish</td>
+<td>1–2 weeks</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Ghidra, x64dbg, Radare2</td>
+<td>6+ weeks</td>
+</tr>
+<tr>
+<td>11</td>
+<td>BloodHound, Impacket, NetExec</td>
+<td>4–6 weeks</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Trivy, Prowler, kube-bench</td>
+<td>3–4 weeks</td>
+</tr>
+<tr>
+<td>13</td>
+<td>CherryTree, Obsidian + labs</td>
+<td>ongoing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-2-master-comparison-tables">Part 2 — Master Comparison Tables</h2>
+<h3 id="reconnaissance">Reconnaissance</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shodan</td>
+<td>Internet-wide device/service search engine</td>
+<td>Freemium</td>
+<td>6</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>theHarvester</td>
+<td>Email, subdomain, and name harvesting</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Maltego</td>
+<td>Visual link analysis and OSINT graphing</td>
+<td>Freemium</td>
+<td>6</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Amass</td>
+<td>Subdomain enumeration and asset mapping</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Subfinder</td>
+<td>Fast passive subdomain discovery</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>WHOIS</td>
+<td>Domain registration lookup</td>
+<td>Free (built-in)</td>
+<td>1</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Nuclei</td>
+<td>Template-based vulnerability scanner</td>
+<td>Open Source</td>
+<td>6–9</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>httpx</td>
+<td>HTTP probing and technology fingerprinting</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>dnsx</td>
+<td>DNS toolkit for bulk resolution</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>naabu</td>
+<td>Fast port scanner (ProjectDiscovery)</td>
+<td>Open Source</td>
+<td>6–7</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>EyeWitness</td>
+<td>Website screenshot and header capture</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Beginner</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scanning-enumeration">Scanning &amp; Enumeration</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nmap</td>
+<td>Port scanning, service/OS detection, NSE scripts</td>
+<td>Open Source</td>
+<td>7</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Masscan</td>
+<td>Internet-scale port scanning</td>
+<td>Open Source</td>
+<td>7</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>RustScan</td>
+<td>Ultra-fast port discovery (feeds Nmap)</td>
+<td>Open Source</td>
+<td>7</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>enum4linux</td>
+<td>Windows/Samba enumeration</td>
+<td>Open Source</td>
+<td>7</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>SNMPwalk</td>
+<td>SNMP data enumeration</td>
+<td>Open Source</td>
+<td>7</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Netcat</td>
+<td>TCP/UDP swiss army knife, banners, shells</td>
+<td>Open Source</td>
+<td>1–2</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Nessus</td>
+<td>Commercial vulnerability scanner</td>
+<td>Commercial</td>
+<td>7</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>OpenVAS</td>
+<td>Open-source vulnerability scanner (Greenbone)</td>
+<td>Open Source</td>
+<td>7</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="web-application-testing">Web Application Testing</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Burp Suite</td>
+<td>Intercepting proxy, scanner, repeater, intruder</td>
+<td>Freemium</td>
+<td>9</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>OWASP ZAP</td>
+<td>Open-source intercepting proxy and scanner</td>
+<td>Open Source</td>
+<td>9</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Nikto</td>
+<td>Web server misconfiguration scanner</td>
+<td>Open Source</td>
+<td>9</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Gobuster</td>
+<td>Directory/DNS/vhost brute forcing</td>
+<td>Open Source</td>
+<td>9</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>ffuf</td>
+<td>Fast fuzzing (directories, parameters, vhosts)</td>
+<td>Open Source</td>
+<td>9</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Dirsearch</td>
+<td>Web path discovery</td>
+<td>Open Source</td>
+<td>9</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Nuclei</td>
+<td>Template-based web vulnerability checks</td>
+<td>Open Source</td>
+<td>9</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>WPScan</td>
+<td>WordPress vulnerability scanner</td>
+<td>Freemium</td>
+<td>9</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>XSStrike</td>
+<td>XSS detection and payload generation</td>
+<td>Open Source</td>
+<td>8–9</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Arjun</td>
+<td>HTTP parameter discovery</td>
+<td>Open Source</td>
+<td>9</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exploitation">Exploitation</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metasploit</td>
+<td>Exploit framework, payloads, sessions</td>
+<td>Open Source</td>
+<td>10</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Searchsploit</td>
+<td>Offline Exploit-DB search</td>
+<td>Open Source</td>
+<td>10</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>BeEF</td>
+<td>Browser exploitation framework</td>
+<td>Open Source</td>
+<td>10</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>SQLmap</td>
+<td>Automated SQL injection</td>
+<td>Open Source</td>
+<td>8–10</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Commix</td>
+<td>Automated OS command injection</td>
+<td>Open Source</td>
+<td>10</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>RouterSploit</td>
+<td>Embedded device exploitation</td>
+<td>Open Source</td>
+<td>10</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Empire</td>
+<td>Post-exploitation C2 framework</td>
+<td>Open Source</td>
+<td>10</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Covenant</td>
+<td>.NET C2 framework</td>
+<td>Open Source</td>
+<td>10</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Sliver</td>
+<td>Modern C2 framework (red team)</td>
+<td>Open Source</td>
+<td>10</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Evil-WinRM</td>
+<td>WinRM shell for authorized pentests</td>
+<td>Open Source</td>
+<td>10–16</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="privilege-escalation">Privilege Escalation</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LinPEAS</td>
+<td>Linux privilege escalation enumeration</td>
+<td>Open Source</td>
+<td>11</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>WinPEAS</td>
+<td>Windows privilege escalation enumeration</td>
+<td>Open Source</td>
+<td>11</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Linux-Exploit-Suggester</td>
+<td>Kernel exploit suggestion from uname</td>
+<td>Open Source</td>
+<td>11</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>PowerUp</td>
+<td>PowerShell Windows privesc checks</td>
+<td>Open Source</td>
+<td>11</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>BeRoot</td>
+<td>Privesc misconfiguration checker (Win/Linux)</td>
+<td>Open Source</td>
+<td>11</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="credential-attacks">Credential Attacks</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hashcat</td>
+<td>GPU-accelerated password cracking</td>
+<td>Open Source</td>
+<td>4, 11</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>John the Ripper</td>
+<td>Password hash cracking</td>
+<td>Open Source</td>
+<td>4</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Hydra</td>
+<td>Online password brute forcing</td>
+<td>Open Source</td>
+<td>7–10</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Medusa</td>
+<td>Parallel online credential attacks</td>
+<td>Open Source</td>
+<td>7–10</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>CeWL</td>
+<td>Custom wordlist generation from websites</td>
+<td>Open Source</td>
+<td>7</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Crunch</td>
+<td>Wordlist generator</td>
+<td>Open Source</td>
+<td>7</td>
+<td>Beginner</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wireless-security">Wireless Security</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aircrack-ng</td>
+<td>Wi-Fi capture, handshake cracking</td>
+<td>Open Source</td>
+<td>12</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Kismet</td>
+<td>Wireless detection, sniffing, IDS</td>
+<td>Open Source</td>
+<td>12</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Wifite</td>
+<td>Automated wireless auditing</td>
+<td>Open Source</td>
+<td>12</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Bettercap</td>
+<td>MITM, Wi-Fi, BLE, network attacks</td>
+<td>Open Source</td>
+<td>12–13</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Reaver</td>
+<td>WPS PIN auditing</td>
+<td>Open Source</td>
+<td>12</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>hcxdumptool</td>
+<td>PMKID/handshake capture for Hashcat</td>
+<td>Open Source</td>
+<td>12</td>
+<td>Advanced</td>
+</tr>
+</tbody>
+</table>
+<h3 id="network-analysis">Network Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wireshark</td>
+<td>GUI packet capture and protocol analysis</td>
+<td>Open Source</td>
+<td>1–2, 17</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>tcpdump</td>
+<td>CLI packet capture</td>
+<td>Open Source</td>
+<td>1–2</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Ettercap</td>
+<td>MITM and protocol analysis</td>
+<td>Open Source</td>
+<td>12–13</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Bettercap</td>
+<td>Modern MITM and network recon</td>
+<td>Open Source</td>
+<td>12–13</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>TShark</td>
+<td>Wireshark's CLI engine</td>
+<td>Open Source</td>
+<td>2</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Scapy</td>
+<td>Python packet crafting and analysis</td>
+<td>Open Source</td>
+<td>3</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="active-directory">Active Directory</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BloodHound</td>
+<td>AD attack-path graph analysis</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>SharpHound</td>
+<td>BloodHound data collector (.NET)</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>NetExec</td>
+<td>Network service exploitation (successor to CrackMapExec)</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Impacket</td>
+<td>Python AD/SMB/Kerberos toolkit</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Certipy</td>
+<td>AD Certificate Services (ADCS) auditing</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Rubeus</td>
+<td>Kerberos abuse toolkit</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Mimikatz</td>
+<td>Credential extraction (authorized testing)</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Responder</td>
+<td>LLMNR/NBT-NS/mDNS poisoning</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Kerbrute</td>
+<td>Kerberos user enumeration and spraying</td>
+<td>Open Source</td>
+<td>16</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="social-engineering">Social Engineering</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Social-Engineer Toolkit (SET)</td>
+<td>Phishing and payload delivery framework</td>
+<td>Open Source</td>
+<td>13</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Gophish</td>
+<td>Phishing campaign platform for awareness tests</td>
+<td>Open Source</td>
+<td>13</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>King Phisher</td>
+<td>Phishing simulation and awareness</td>
+<td>Open Source</td>
+<td>13</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cloud-security">Cloud Security</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ScoutSuite</td>
+<td>Multi-cloud security posture audit</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Prowler</td>
+<td>AWS/Azure/GCP security assessment</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Pacu</td>
+<td>AWS exploitation framework</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Trivy</td>
+<td>Container/IaC vulnerability scanner</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>kube-hunter</td>
+<td>Kubernetes penetration testing</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>kube-bench</td>
+<td>Kubernetes CIS benchmark checks</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Beginner</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reverse-engineering">Reverse Engineering</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ghidra</td>
+<td>NSA decompiler and disassembler</td>
+<td>Open Source</td>
+<td>14</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>IDA Free</td>
+<td>Industry-standard disassembler (free edition)</td>
+<td>Freemium</td>
+<td>14</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>x64dbg</td>
+<td>Windows debugger for binaries</td>
+<td>Open Source</td>
+<td>14</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Radare2</td>
+<td>CLI reverse engineering framework</td>
+<td>Open Source</td>
+<td>14</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Cutter</td>
+<td>GUI for Radare2</td>
+<td>Open Source</td>
+<td>14</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Binary Ninja</td>
+<td>Modern reversing platform</td>
+<td>Commercial</td>
+<td>14</td>
+<td>Advanced</td>
+</tr>
+</tbody>
+</table>
+<h3 id="osint">OSINT</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SpiderFoot</td>
+<td>Automated OSINT reconnaissance</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Sherlock</td>
+<td>Username search across platforms</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Recon-ng</td>
+<td>Modular OSINT framework</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>PhoneInfoga</td>
+<td>Phone number OSINT</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>GHunt</td>
+<td>Google account OSINT</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Holehe</td>
+<td>Email registration checker</td>
+<td>Open Source</td>
+<td>6</td>
+<td>Beginner</td>
+</tr>
+</tbody>
+</table>
+<h3 id="containers-devsecops">Containers &amp; DevSecOps</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trivy</td>
+<td>Image, filesystem, and IaC scanning</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Dockle</td>
+<td>Container image linting</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>kube-bench</td>
+<td>Kubernetes benchmark hardening</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>kube-hunter</td>
+<td>Kubernetes attack-surface discovery</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Docker Bench</td>
+<td>Docker CIS benchmark checks</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Checkov</td>
+<td>IaC static analysis (Terraform, K8s)</td>
+<td>Open Source</td>
+<td>18</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reporting">Reporting</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dradis</td>
+<td>Collaborative reporting platform</td>
+<td>Freemium</td>
+<td>all</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>Ghostwriter</td>
+<td>Reporting and engagement management</td>
+<td>Open Source</td>
+<td>all</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td>Serpico</td>
+<td>Pentest report generator</td>
+<td>Open Source</td>
+<td>all</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>CherryTree</td>
+<td>Hierarchical notes for engagements</td>
+<td>Open Source</td>
+<td>all</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Obsidian</td>
+<td>Markdown knowledge base</td>
+<td>Free</td>
+<td>all</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>Plain-text reporting format</td>
+<td>Open</td>
+<td>all</td>
+<td>Beginner</td>
+</tr>
+</tbody>
+</table>
+<h3 id="practice-labs">Practice Labs</h3>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kali Linux</td>
+<td>Primary offensive security OS</td>
+<td>Open Source</td>
+<td>0–2</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Parrot OS</td>
+<td>Alternative security OS</td>
+<td>Open Source</td>
+<td>0–2</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Hack The Box</td>
+<td>Realistic lab machines and CTFs</td>
+<td>Freemium</td>
+<td>5+</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>TryHackMe</td>
+<td>Guided beginner-to-advanced rooms</td>
+<td>Freemium</td>
+<td>0+</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>PortSwigger Academy</td>
+<td>Free web security labs</td>
+<td>Free</td>
+<td>8–9</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>VulnHub</td>
+<td>Downloadable vulnerable VMs</td>
+<td>Free</td>
+<td>5+</td>
+<td>Intermediate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="security-resources">Security Resources</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Purpose</th>
+<th>License</th>
+<th>Level</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CyberChef</td>
+<td>Data encoding/decoding, analysis "recipes"</td>
+<td>Open Source</td>
+<td>4</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Exploit-DB</td>
+<td>Public exploit archive</td>
+<td>Free</td>
+<td>10</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>SecLists</td>
+<td>Wordlists for fuzzing and brute force</td>
+<td>Open Source</td>
+<td>7–9</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>GTFOBins</td>
+<td>Unix binary abuse reference</td>
+<td>Open Source</td>
+<td>11</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>LOLBAS</td>
+<td>Windows "living off the land" binaries</td>
+<td>Open Source</td>
+<td>11, 16</td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td>VirusTotal</td>
+<td>Multi-engine malware/file reputation</td>
+<td>Freemium</td>
+<td>4, 15</td>
+<td>Beginner</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-3-the-free-starter-stack">Part 3 — The Free Starter Stack</h2>
+<p>You can complete this entire book without paying for anything. Install these first:</p>
+<pre><code>┌────────────────────────────────────────────────────────┐
+│  FREE STARTER STACK (Kali Linux)                       │
+├────────────────────────────────────────────────────────┤
+│  Foundation   Kali Linux · VirtualBox · Parrot OS      │
+│  Network      Nmap · Wireshark · tcpdump · Netcat      │
+│  Recon        Shodan (free) · theHarvester · Subfinder │
+│  Web          Burp Community · ZAP · ffuf · Gobuster   │
+│  Exploit      Metasploit · Searchsploit · SQLmap       │
+│  Privesc      LinPEAS · WinPEAS                        │
+│  Credentials  Hydra · Hashcat · John                   │
+│  Wireless     Aircrack-ng · Wifite                     │
+│  AD           BloodHound · Impacket                    │
+│  Cloud        Trivy · Prowler · Checkov                │
+│  Reporting    CherryTree · Obsidian                    │
+│  Practice     TryHackMe · PortSwigger Academy          │
+│  Resources    CyberChef · SecLists · GTFOBins · LOLBAS │
+└────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="commercial-tools-and-their-free-alternatives">Commercial Tools and Their Free Alternatives</h3>
+<table>
+<thead>
+<tr>
+<th>Commercial tool</th>
+<th>Free alternative</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Burp Suite Pro</td>
+<td>Burp Community / OWASP ZAP</td>
+<td>No automated scanner in Community</td>
+</tr>
+<tr>
+<td>Nessus</td>
+<td>OpenVAS (Greenbone)</td>
+<td>Slower updates, more setup</td>
+</tr>
+<tr>
+<td>IDA Pro</td>
+<td>Ghidra / IDA Free</td>
+<td>Steeper learning curve</td>
+</tr>
+<tr>
+<td>Binary Ninja</td>
+<td>Ghidra / Cutter</td>
+<td>Different UI, fewer plugins</td>
+</tr>
+<tr>
+<td>Maltego XL</td>
+<td>Maltego Community / SpiderFoot</td>
+<td>Limited transforms</td>
+</tr>
+<tr>
+<td>Cobalt Strike</td>
+<td>Sliver / Metasploit</td>
+<td>Different workflows, still capable</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-4-tool-selection-cheat-sheet">Part 4 — Tool Selection Cheat Sheet</h2>
+<p>Match the tool to the question you are asking:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What hosts are alive?</td>
+<td>Nmap, RustScan, naabu</td>
+</tr>
+<tr>
+<td>What services are running?</td>
+<td>Nmap -sV, Masscan</td>
+</tr>
+<tr>
+<td>What domains/subdomains exist?</td>
+<td>Subfinder, Amass, theHarvester</td>
+</tr>
+<tr>
+<td>What is exposed publicly?</td>
+<td>Shodan, Censys</td>
+</tr>
+<tr>
+<td>What does the web app accept?</td>
+<td>Burp Suite, ZAP, ffuf, Arjun</td>
+</tr>
+<tr>
+<td>What web paths exist?</td>
+<td>Gobuster, ffuf, Dirsearch</td>
+</tr>
+<tr>
+<td>Is this server misconfigured?</td>
+<td>Nikto, Nuclei, WPScan</td>
+</tr>
+<tr>
+<td>Is this host vulnerable?</td>
+<td>OpenVAS, Nessus, Nuclei</td>
+</tr>
+<tr>
+<td>Can I exploit it?</td>
+<td>Metasploit, SQLmap, Searchsploit</td>
+</tr>
+<tr>
+<td>Can I escalate privileges?</td>
+<td>LinPEAS, WinPEAS, PowerUp</td>
+</tr>
+<tr>
+<td>Can I crack this hash?</td>
+<td>Hashcat, John</td>
+</tr>
+<tr>
+<td>Can I spray these credentials?</td>
+<td>Hydra, Medusa, Kerbrute</td>
+</tr>
+<tr>
+<td>What is on the network?</td>
+<td>Wireshark, tcpdump, Bettercap</td>
+</tr>
+<tr>
+<td>How does this AD forest work?</td>
+<td>BloodHound, Impacket, NetExec</td>
+</tr>
+<tr>
+<td>What is this binary doing?</td>
+<td>Ghidra, x64dbg, Radare2</td>
+</tr>
+<tr>
+<td>What is in this cloud account?</td>
+<td>ScoutSuite, Prowler</td>
+</tr>
+<tr>
+<td>Is this container safe?</td>
+<td>Trivy, Dockle, Checkov</td>
+</tr>
+<tr>
+<td>What do I report?</td>
+<td>CherryTree, Obsidian, Dradis</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-5-safety-licensing-ethics">Part 5 — Safety, Licensing &amp; Ethics</h2>
+<ol>
+<li><strong>Authorization first.</strong> Written permission before any active testing. Passive OSINT (Shodan, WHOIS) is generally safe; scanning and exploitation are not.</li>
+<li><strong>Stay in the lab.</strong> Use the isolated VirtualBox network from Appendix A for every practical exercise.</li>
+<li><strong>Respect licenses.</strong> Some tools restrict commercial use in their free tiers. Read the license before using a tool in paid client work.</li>
+<li><strong>Document everything.</strong> Log commands, timestamps, and findings — this is what separates a professional from a script kiddie.</li>
+<li><strong>Know the law.</strong> In Rwanda, unauthorized access to computer systems is a criminal offence. This book exists to build defenders, not offenders.</li>
+</ol>
+<hr />
+<p><em>Appendix G — Ethical Hacking Tools Reference · Mukamyi Izere Arcange · 2026 Edition</em></p>
+</body></html>

@@ -61,6 +61,14 @@ All practical exercises are designed for **isolated, learner-owned laboratory en
 
 ---
 
+## Courses
+
+17 structured courses (~45 weeks of study) built from the Appendix G tool map: Reconnaissance, Scanning, Web Testing, Exploitation, Privilege Escalation, Credential Attacks, Wireless, Network Analysis, Active Directory, Social Engineering, Cloud, Reverse Engineering, OSINT, DevSecOps, Reporting, Practice Labs and Resources. Each has outcomes, modules, labs, assessment and duration.
+
+See **[courses/README.md](courses/README.md)** for the full catalog.
+
+---
+
 ## Tools Used
 
 Kali Linux, VirtualBox, Nmap, Wireshark, Burp Suite, Metasploit, Hashcat, John the Ripper — all free and open-source.
